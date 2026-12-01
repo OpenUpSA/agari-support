@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Raise a support request for the AGARI pathogen genomic data platform."
+    />
+    <meta name="theme-color" content="#9f2241" />
+    <title>Support | AGARI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/agari-logo.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#support-form">Skip to support form</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand-lockup" href="/" aria-label="AGARI homepage">
+          <img class="brand-lockup__agari" src="assets/agari-logo.svg" alt="AGARI" />
+          <span class="brand-lockup__divider" aria-hidden="true"></span>
+          <img
+            class="brand-lockup__cdc"
+            src="assets/africa-cdc-logo.svg"
+            alt="Africa CDC — Centres for Disease Control and Prevention"
+          />
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="/guides">Guides</a>
+          <a class="button button--small button--quiet" href="/">
+            <span>Back to AGARI</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero__bubble hero__bubble--one" aria-hidden="true"></div>
+        <div class="hero__bubble hero__bubble--two" aria-hidden="true"></div>
+        <div class="hero__bubble hero__bubble--three" aria-hidden="true"></div>
+        <div class="hero__bubble hero__bubble--four" aria-hidden="true"></div>
+
+        <div class="hero__content">
+          <p class="eyebrow">AGARI Support</p>
+          <h1 id="page-title">
+            How can we help with
+            <span>AGARI?</span>
+          </h1>
+          <p class="hero__lede">
+            Raise a support request for access, submissions, metadata, search or another part
+            of the platform. You do not need to sign in to ask for help.
+          </p>
+          <div class="hero__meta" aria-label="Support form details">
+            <span>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 16v-4M12 8h.01" />
+              </svg>
+              No AGARI sign-in needed
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div class="graphic-strip" aria-hidden="true"></div>
+
+      <section class="support-section" aria-labelledby="form-heading">
+        <div class="support-layout">
+          <div class="form-card">
+            <div class="form-card__heading">
+              <div class="form-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" />
+                  <path d="M14 3h7v7M10 14 21 3" />
+                  <path d="M15 13v5H5V9h5" />
+                </svg>
+              </div>
+              <div>
+                <p class="section-kicker">Support ticket</p>
+                <h2 id="form-heading">Tell us what you need</h2>
+                <p>
+                  Give us enough detail to identify the affected area and route the request
+                  to the right person.
+                </p>
+              </div>
+            </div>
+
+            <form id="support-form" class="support-form" novalidate>
+              <fieldset class="form-section">
+                <legend>
+                  <span class="form-section__number">01</span>
+                  Your details
+                </legend>
+                <p class="form-section__intro">
+                  Use a work email where possible. We may use these details to contact you
+                  about this request.
+                </p>
+
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="full-name">Full name <span aria-hidden="true">*</span></label>
+                    <input
+                      id="full-name"
+                      name="full_name"
+                      type="text"
+                      autocomplete="name"
+                      placeholder="Your full name"
+                      required
+                    />
+                    <p class="field-error" data-error-for="full-name"></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="email">Work email <span aria-hidden="true">*</span></label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      inputmode="email"
+                      placeholder="name@institution.org"
+                      required
+                    />
+                    <p class="field-error" data-error-for="email"></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="organisation">Organisation or institution <span aria-hidden="true">*</span></label>
+                    <input
+                      id="organisation"
+                      name="organisation"
+                      type="text"
+                      autocomplete="organization"
+                      placeholder="Your organisation"
+                      required
+                    />
+                    <p class="field-error" data-error-for="organisation"></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="country">Country <span aria-hidden="true">*</span></label>
+                    <input
+                      id="country"
+                      name="country"
+                      type="text"
+                      autocomplete="country-name"
+                      placeholder="e.g. South Africa"
+                      required
+                    />
+                    <p class="field-error" data-error-for="country"></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="role">Your role</label>
+                    <select id="role" name="role">
+                      <option value="">Select your role</option>
+                      <option>Laboratory submitter</option>
+                      <option>National focal point</option>
+                      <option>Institutional administrator</option>
+                      <option>Researcher</option>
+                      <option>Platform administrator</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="account-email">AGARI account email</label>
+                    <input
+                      id="account-email"
+                      name="account_email"
+                      type="email"
+                      autocomplete="email"
+                      inputmode="email"
+                      placeholder="If different from your work email"
+                    />
+                    <p class="field-hint">Helps us find the right account for access issues.</p>
+                    <p class="field-error" data-error-for="account-email"></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend>
+                  <span class="form-section__number">02</span>
+                  Support request
+                </legend>
+                <p class="form-section__intro">
+                  Describe what you were trying to do, what happened and what you need.
+                </p>
+
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="category">What do you need help with? <span aria-hidden="true">*</span></label>
+                    <select id="category" name="category" required>
+                      <option value="">Choose a support area</option>
+                      <option value="account-access">Account access or sign-in</option>
+                      <option value="permissions">Permissions or user role</option>
+                      <option value="submission">Data submission or upload</option>
+                      <option value="metadata-validation">Metadata or validation</option>
+                      <option value="search-download">Search, download or data visibility</option>
+                      <option value="delivered-functionality">Delivered functionality or platform issue</option>
+                      <option value="security-privacy">Security or privacy concern</option>
+                      <option value="other">Something else</option>
+                    </select>
+                    <p class="field-error" data-error-for="category"></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="affected-users">Who is affected?</label>
+                    <select id="affected-users" name="affected_users">
+                      <option value="">Select an option</option>
+                      <option>Just me</option>
+                      <option>More than one person</option>
+                      <option>A whole institution or team</option>
+                      <option>Not sure</option>
+                    </select>
+                  </div>
+
+                  <div class="field field--full">
+                    <label for="summary">Short summary <span aria-hidden="true">*</span></label>
+                    <input
+                      id="summary"
+                      name="summary"
+                      type="text"
+                      maxlength="120"
+                      placeholder="For example: I cannot sign in to my AGARI account"
+                      required
+                    />
+                    <div class="field-meta">
+                      <p class="field-hint">Keep this to one clear sentence.</p>
+                      <span id="summary-count" class="character-count">0 / 120</span>
+                    </div>
+                    <p class="field-error" data-error-for="summary"></p>
+                  </div>
+
+                  <div class="field field--full">
+                    <label for="description">What happened? <span aria-hidden="true">*</span></label>
+                    <textarea
+                      id="description"
+                      name="description"
+                      rows="6"
+                      minlength="20"
+                      maxlength="3000"
+                      placeholder="Tell us what you were trying to do, what you saw and anything we should know."
+                      required
+                    ></textarea>
+                    <div class="field-meta">
+                      <p class="field-hint">
+                        Do not include sequence records, patient data, passwords or access tokens.
+                      </p>
+                      <span id="description-count" class="character-count">0 / 3000</span>
+                    </div>
+                    <p class="field-error" data-error-for="description"></p>
+                  </div>
+
+                  <div class="field field--full">
+                    <label for="steps">Steps to reproduce</label>
+                    <textarea
+                      id="steps"
+                      name="steps"
+                      rows="3"
+                      maxlength="1500"
+                      placeholder="For example: 1. Open the submission page. 2. Choose a template. 3. Upload my file."
+                    ></textarea>
+                  </div>
+
+                  <div class="field">
+                    <label for="started-at">When did this start?</label>
+                    <input id="started-at" name="started_at" type="datetime-local" />
+                  </div>
+
+                  <div class="field">
+                    <label for="expected-outcome">What outcome do you need?</label>
+                    <input
+                      id="expected-outcome"
+                      name="expected_outcome"
+                      type="text"
+                      placeholder="e.g. Access restored or upload accepted"
+                    />
+                  </div>
+                </div>
+
+                <fieldset class="urgency-group" aria-describedby="urgency-help">
+                  <legend>How urgent is this? <span aria-hidden="true">*</span></legend>
+                  <p id="urgency-help">AGARI will use this to triage the request.</p>
+                  <div class="urgency-options">
+                    <label class="urgency-option">
+                      <input type="radio" name="urgency" value="low" required />
+                      <span class="urgency-option__body">
+                        <span class="urgency-option__top">
+                          <span class="priority-dot priority-dot--low" aria-hidden="true"></span>
+                          <strong>Low</strong>
+                        </span>
+                        <span>A question or minor inconvenience.</span>
+                      </span>
+                    </label>
+
+                    <label class="urgency-option">
+                      <input type="radio" name="urgency" value="medium" required />
+                      <span class="urgency-option__body">
+                        <span class="urgency-option__top">
+                          <span class="priority-dot priority-dot--medium" aria-hidden="true"></span>
+                          <strong>Medium</strong>
+                        </span>
+                        <span>You cannot complete part of your work.</span>
+                      </span>
+                    </label>
+
+                    <label class="urgency-option">
+                      <input type="radio" name="urgency" value="high" required />
+                      <span class="urgency-option__body">
+                        <span class="urgency-option__top">
+                          <span class="priority-dot priority-dot--high" aria-hidden="true"></span>
+                          <strong>High</strong>
+                        </span>
+                        <span>An outage, data risk or security concern.</span>
+                      </span>
+                    </label>
+                  </div>
+                  <p class="field-error" data-error-for="urgency"></p>
+                </fieldset>
+
+                <div class="attachment field field--full">
+                  <label for="attachments">Attachments <span class="optional">Optional</span></label>
+                  <div class="upload-zone">
+                    <input
+                      id="attachments"
+                      name="attachments"
+                      type="file"
+                      accept=".png,.jpg,.jpeg,.webp,.txt,.log,.csv,.json"
+                      aria-describedby="file-error"
+                      multiple
+                    />
+                    <label for="attachments" class="upload-zone__label">
+                      <span class="upload-zone__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <path d="m17 8-5-5-5 5M12 3v12" />
+                        </svg>
+                      </span>
+                      <span>
+                        <strong>Choose files</strong> or drop them here
+                        <small>Up to 3 screenshots or logs; remove any private data first.</small>
+                      </span>
+                    </label>
+                    <ul id="file-list" class="file-list" aria-live="polite"></ul>
+                  </div>
+                  <p id="file-error" class="field-error" role="alert"></p>
+                </div>
+
+                <label class="consent">
+                  <input type="checkbox" name="privacy_acknowledged" required />
+                  <span>
+                    I confirm this request does not contain patient data, genomic sequence
+                    records, passwords or access tokens.
+                  </span>
+                </label>
+                <p class="field-error" data-error-for="privacy_acknowledged"></p>
+              </fieldset>
+
+              <div class="form-actions">
+                <p>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <rect x="3" y="11" width="18" height="10" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  Your details are used to handle this support request.
+                </p>
+                <button id="submit-button" class="button button--primary" type="submit">
+                  <span>Submit support request</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+
+            <section id="success-panel" class="success-panel" hidden tabindex="-1" aria-live="polite">
+              <div class="success-panel__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
+              </div>
+              <p class="section-kicker">Request received</p>
+              <h2>ASLM support has your request</h2>
+              <p id="success-message">
+                We will use the details you provided to review and route your request.
+              </p>
+              <div id="ticket-reference-wrap" class="ticket-reference" hidden>
+                <span>Support reference</span>
+                <strong id="ticket-reference"></strong>
+              </div>
+              <button id="new-request-button" class="button button--secondary" type="button">
+                Raise another request
+              </button>
+            </section>
+          </div>
+
+          <aside class="support-aside" aria-label="Support information">
+            <section class="aside-card">
+              <p class="section-kicker">What happens next</p>
+              <h2>From request to resolution</h2>
+              <ol class="process-list">
+                <li>
+                  <span>1</span>
+                  <div>
+                    <strong>AGARI receives the request</strong>
+                    <p>The helpdesk records the ticket and confirms the priority.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>2</span>
+                  <div>
+                    <strong>The request is triaged</strong>
+                    <p>Access, metadata and platform issues are routed to the right team.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>3</span>
+                  <div>
+                    <strong>You are kept informed</strong>
+                    <p>The support team responds through the contact details you provide.</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <section class="aside-card aside-card--green">
+              <div class="aside-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                  <path d="M12 8v4M12 16h.01" />
+                </svg>
+              </div>
+              <h2>Urgent security issue?</h2>
+              <p>
+                Select <strong>High</strong> urgency and summarise the risk without sharing
+                credentials or sensitive records.
+              </p>
+            </section>
+
+            <section class="aside-card">
+              <p class="section-kicker">Protect the data</p>
+              <h2>Keep sensitive information out</h2>
+              <p>
+                Do not include patient identifiers, genomic sequence data, passwords or access
+                tokens. Refer to records by safe identifiers where possible.
+              </p>
+              <a class="text-link" href="/privacy-policy">
+                Read the privacy policy
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="help-strip" aria-labelledby="help-heading">
+        <div class="help-strip__inner">
+          <div>
+            <p class="section-kicker">Start with the guides</p>
+            <h2 id="help-heading">Some answers are one step away</h2>
+            <p>
+              Submission, template and account guidance may help you resolve the request
+              immediately.
+            </p>
+          </div>
+          <a class="button button--secondary" href="/guides">
+            Browse AGARI guides
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__accent" aria-hidden="true"></div>
+      <div class="site-footer__inner">
+        <div class="site-footer__top">
+          <a href="https://africacdc.org/" class="site-footer__cdc">
+            <img src="assets/africa-cdc-logo.svg" alt="Africa CDC — Centres for Disease Control and Prevention" />
+          </a>
+          <nav aria-label="Legal and help">
+            <a href="/terms-of-service">Terms of Service</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/guides">Guides</a>
+          </nav>
+          <div class="site-footer__social" aria-label="Follow Africa CDC">
+            <span>Follow Us</span>
+            <a href="https://twitter.com/AfricaCDC" aria-label="Africa CDC on X">X</a>
+            <a href="https://www.linkedin.com/company/africacdc" aria-label="Africa CDC on LinkedIn">in</a>
+            <a href="https://www.facebook.com/AfricaCDC" aria-label="Africa CDC on Facebook">f</a>
+            <a href="https://www.youtube.com/c/AfricaCDC" aria-label="Africa CDC on YouTube">▶</a>
+            <a href="https://www.instagram.com/africacdc" aria-label="Africa CDC on Instagram">◎</a>
+          </div>
+        </div>
+        <p class="site-footer__copyright">© 2025 AGARI. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="preview-title">
+      <div class="preview-dialog__head">
+        <div>
+          <p class="section-kicker">Local preview</p>
+          <h2 id="preview-title">Your request is ready to connect</h2>
+        </div>
+        <button id="preview-close" class="icon-button" type="button" aria-label="Close preview">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="preview-dialog__notice">
+        <strong>No ticket has been sent.</strong>
+        This preview is shown because the ASLM helpdesk endpoint has not been connected.
+        Configure the endpoint in <code>config.js</code> before deployment.
+      </div>
+      <dl id="preview-summary" class="preview-summary"></dl>
+      <div class="preview-dialog__actions">
+        <button id="download-request-button" class="button button--secondary" type="button">
+          Download request
+        </button>
+        <button id="preview-return-button" class="button button--primary" type="button">
+          Return to form
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

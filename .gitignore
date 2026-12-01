@@ -1,0 +1,9 @@
+# Runtime dependencies - never committed (npm install regenerates them).
+node_modules/
+
+# Local configuration. Real credentials (SendGrid keys, relay passwords)
+# belong here or in an untracked values file - never in git.
+.env
+.env.local
+
+*.log

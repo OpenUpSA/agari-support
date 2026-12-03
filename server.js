@@ -137,7 +137,7 @@ function buildMailText(fields, files, requestId) {
     lines.push("Attachments:");
     for (const file of files) {
       lines.push(
-        `- ${file.filename} (${file.mimeType || "application/octet-stream"}, ${Math.ceil(file.buffer.length / 1024)} KB)`,
+        `- ${file.filename || "attachment"} (${file.mimeType || "application/octet-stream"}, ${Math.ceil(file.buffer.length / 1024)} KB)`,
       );
     }
   } else {
@@ -202,7 +202,7 @@ function readMultipart(req) {
         new Promise((res, rej) => {
           stream.on("close", () =>
             res({
-              filename: String(info.filename || "attachment"),
+              filename: String(info.filename || ""),
               mimeType: String(info.mimeType || ""),
               buffer: Buffer.concat(chunks),
               overflow,
@@ -243,7 +243,11 @@ async function handleSupportRequest(req, res) {
     });
   }
 
-  const { fields, files, tooLarge } = parsed;
+  const { fields, tooLarge } = parsed;
+  // An empty <input type="file"> arrives as a nameless, zero-byte part.
+  const files = parsed.files.filter(
+    (file) => file.buffer.length > 0 || file.filename,
+  );
   if (tooLarge || files.some((f) => f.overflow)) {
     return sendJson(req, res, 413, {
       error: `Each attachment must be ${MAX_FILE_MB} MB or less.`,
@@ -284,7 +288,7 @@ async function handleSupportRequest(req, res) {
         subject,
         text,
         attachments: files.map((file) => ({
-          filename: file.filename,
+          filename: file.filename || "attachment",
           content: file.buffer,
           contentType: file.mimeType || undefined,
         })),
@@ -302,6 +306,11 @@ async function handleSupportRequest(req, res) {
     );
   }
 
+  if (transport) {
+    console.log(
+      `[agari-support] sent ${requestId} via ${mailMode()} (${files.length} attachment(s))`,
+    );
+  }
   sendJson(req, res, 200, { request_id: requestId });
 }
 

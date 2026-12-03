@@ -241,6 +241,7 @@
 
   function createPayload() {
     const formData = new FormData(form);
+    formData.delete("attachments");
     selectedFiles.forEach((file) => formData.append("attachments", file));
 
     const payload = {};
@@ -368,7 +369,15 @@
     });
 
     if (!response.ok) {
-      throw new Error(`The support endpoint returned ${response.status}.`);
+      let message = "";
+      try {
+        message = (await response.json()).error || "";
+      } catch {
+        // not JSON - keep the generic message
+      }
+      const error = new Error(`The support endpoint returned ${response.status}.`);
+      error.userMessage = message;
+      throw error;
     }
 
     const contentType = response.headers.get("content-type") || "";
@@ -404,8 +413,9 @@
       const errorElement = document.createElement("p");
       errorElement.className = "submit-error";
       errorElement.setAttribute("role", "alert");
-      errorElement.textContent =
-        "We could not submit your request. Check your connection and try again, or contact ASLM support through the published helpdesk route.";
+      errorElement.textContent = error.userMessage
+        ? `We could not submit your request: ${error.userMessage}`
+        : "We could not submit your request. Check your connection and try again, or contact ASLM support through the published helpdesk route.";
       form.querySelector(".form-actions").prepend(errorElement);
     } finally {
       submitButton.disabled = false;

@@ -79,7 +79,30 @@ staff, and retain request evidence according to the agreed ASLM/OpenUp policy.
 
 ## Deployment
 
-These files are static and have no build step. Deploy them under the chosen
-AGARI support route, for example `/support`, and adjust the relative links if
-the route sits outside the main AGARI origin. Preview and test the page at
-desktop and mobile sizes before connecting the endpoint.
+Runs at <https://support.agari.openup.org.za> (Helm release `agari-support`,
+namespace `production-v2`). Settings are in
+`agari-stack/values/production-v2-support.yaml`.
+
+### Deploying to production
+
+1. Push to `main`, then build and push the image (no CI yet):
+
+   ```sh
+   H=$(git rev-parse --short HEAD)
+   docker build -t ghcr.io/openupsa/agari-support:v2-$H .
+   docker push ghcr.io/openupsa/agari-support:v2-$H
+   ```
+
+2. Set `image.tag` to `v2-<hash>` in `agari-stack/values/production-v2-support.yaml`
+   and push agari-stack.
+3. On the controller (`ssh ubuntu@k8s-controller.sanbi.ac.za`):
+
+   ```sh
+   cd ~/agari-stack && git pull -q
+   helm upgrade agari-support charts/agari-support -n production-v2 \
+     -f values/production-v2-support.yaml --wait
+   ```
+
+4. Check: `curl -s https://support.agari.openup.org.za/healthz`.
+
+Roll back with `helm -n production-v2 rollback agari-support`.
